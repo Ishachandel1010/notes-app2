@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Tier 1: Application Tier
+  web:
+    build: .
+    container_name: notes_web
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=notesdb
+      - DB_USER=notes_user
+      - DB_PASSWORD=notes_password
+      - PORT=3000
+    depends_on:
+      - db
+    restart: always
+
+  # Tier 2: MySQL Database Tier
+  db:
+    image: mysql:8.0
+    container_name: notes_db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: notesdb
+      MYSQL_USER: notes_user
+      MYSQL_PASSWORD: notes_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+volumes:
+  mysql_data:
